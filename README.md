@@ -4,11 +4,7 @@ A wildfire knowledge graph for California, built on the FFOnto ontology. The pip
 
 The default study period is **July 2026**.
 
-```
-download ──> preprocess ──> link ──> map to RDF ──> validate ──> GraphDB
-                  │
-                  └──> PostGIS (optional, geometries)
-```
+![Wildfire knowledge graph pipeline](docs/phase_1.png)
 
 ## Data sources
 
