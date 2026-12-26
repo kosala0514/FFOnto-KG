@@ -1,0 +1,188 @@
+@prefix ffonto: <http://purl.org/ffonto#> .
+@prefix ffv: <http://purl.org/ffonto/vocab#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<http://purl.org/ffonto/vocab> a owl:Ontology ;
+    dcterms:title "FFOnto controlled vocabularies" ;
+    owl:imports <http://purl.org/ffonto> .
+
+
+### Detection confidence
+ffv:ConfidenceScheme a skos:ConceptScheme ;
+    skos:prefLabel "Detection confidence"@en .
+
+ffv:ConfidenceLow a ffonto:ConfidenceClass ;
+    skos:inScheme ffv:ConfidenceScheme ;
+    skos:prefLabel "low"@en ;
+    skos:notation "low" ;
+    skos:definition "VIIRS l, or MODIS below 30."@en .
+
+ffv:ConfidenceNominal a ffonto:ConfidenceClass ;
+    skos:inScheme ffv:ConfidenceScheme ;
+    skos:prefLabel "nominal"@en ;
+    skos:notation "nominal" ;
+    skos:definition "VIIRS n, or MODIS 30 to 79."@en .
+
+ffv:ConfidenceHigh a ffonto:ConfidenceClass ;
+    skos:inScheme ffv:ConfidenceScheme ;
+    skos:prefLabel "high"@en ;
+    skos:notation "high" ;
+    skos:definition "VIIRS h, or MODIS 80 and above."@en .
+
+
+### Day or night
+ffv:DayNightScheme a skos:ConceptScheme ;
+    skos:prefLabel "Day or night"@en .
+
+ffv:Day a ffonto:DayNight ;
+    skos:inScheme ffv:DayNightScheme ;
+    skos:prefLabel "day"@en ;
+    skos:notation "D" ;
+    skos:definition "Daytime detection."@en .
+
+ffv:Night a ffonto:DayNight ;
+    skos:inScheme ffv:DayNightScheme ;
+    skos:prefLabel "night"@en ;
+    skos:notation "N" ;
+    skos:definition "Night-time detection."@en .
+
+
+### Hotspot type
+ffv:HotspotTypeScheme a skos:ConceptScheme ;
+    skos:prefLabel "Hotspot type"@en .
+
+ffv:VegetationFire a ffonto:HotspotType ;
+    skos:inScheme ffv:HotspotTypeScheme ;
+    skos:prefLabel "presumed vegetation fire"@en ;
+    skos:notation "0" ;
+    skos:definition "FIRMS type 0."@en .
+
+ffv:ActiveVolcano a ffonto:HotspotType ;
+    skos:inScheme ffv:HotspotTypeScheme ;
+    skos:prefLabel "active volcano"@en ;
+    skos:notation "1" ;
+    skos:definition "FIRMS type 1."@en .
+
+ffv:StaticLandSource a ffonto:HotspotType ;
+    skos:inScheme ffv:HotspotTypeScheme ;
+    skos:prefLabel "other static land source"@en ;
+    skos:notation "2" ;
+    skos:definition "FIRMS type 2."@en .
+
+ffv:OffshoreDetection a ffonto:HotspotType ;
+    skos:inScheme ffv:HotspotTypeScheme ;
+    skos:prefLabel "offshore detection"@en ;
+    skos:notation "3" ;
+    skos:definition "FIRMS type 3."@en .
+
+
+### Spatial relation
+ffv:SpatialRelationScheme a skos:ConceptScheme ;
+    skos:prefLabel "Spatial relation"@en .
+
+ffv:Inside a ffonto:SpatialRelationType ;
+    skos:inScheme ffv:SpatialRelationScheme ;
+    skos:prefLabel "inside"@en ;
+    skos:notation "inside" ;
+    skos:definition "Inside the mapped perimeter."@en .
+
+ffv:WithinDistance a ffonto:SpatialRelationType ;
+    skos:inScheme ffv:SpatialRelationScheme ;
+    skos:prefLabel "within distance"@en ;
+    skos:notation "within_distance" ;
+    skos:definition "Outside, within the search distance."@en .
+
+
+### Distance measured from
+ffv:MeasurementOriginScheme a skos:ConceptScheme ;
+    skos:prefLabel "Distance measured from"@en .
+
+ffv:FromPerimeter a ffonto:MeasurementOrigin ;
+    skos:inScheme ffv:MeasurementOriginScheme ;
+    skos:prefLabel "perimeter"@en ;
+    skos:notation "perimeter" ;
+    skos:definition "Measured from the edge of the mapped perimeter."@en .
+
+ffv:FromIncidentPoint a ffonto:MeasurementOrigin ;
+    skos:inScheme ffv:MeasurementOriginScheme ;
+    skos:prefLabel "incident point"@en ;
+    skos:notation "incident_point" ;
+    skos:definition "Measured from the reported incident point."@en .
+
+
+### General fire behaviour
+ffv:FireBehaviorScheme a skos:ConceptScheme ;
+    skos:prefLabel "General fire behaviour"@en .
+
+ffv:BehaviorMinimal a ffonto:FireBehavior ;
+    skos:inScheme ffv:FireBehaviorScheme ;
+    skos:prefLabel "minimal"@en ;
+    skos:notation "Minimal" ;
+    skos:definition "NIFC general fire behaviour: Minimal."@en .
+
+ffv:BehaviorModerate a ffonto:FireBehavior ;
+    skos:inScheme ffv:FireBehaviorScheme ;
+    skos:prefLabel "moderate"@en ;
+    skos:notation "Moderate" ;
+    skos:definition "NIFC general fire behaviour: Moderate."@en .
+
+ffv:BehaviorActive a ffonto:FireBehavior ;
+    skos:inScheme ffv:FireBehaviorScheme ;
+    skos:prefLabel "active"@en ;
+    skos:notation "Active" ;
+    skos:definition "NIFC general fire behaviour: Active."@en .
+
+ffv:BehaviorExtreme a ffonto:FireBehavior ;
+    skos:inScheme ffv:FireBehaviorScheme ;
+    skos:prefLabel "extreme"@en ;
+    skos:notation "Extreme" ;
+    skos:definition "NIFC general fire behaviour: Extreme."@en .
+
+
+### Reference individuals (the notation is the code used in the data)
+
+ffv:Terra a ffonto:Satellite ;
+    skos:prefLabel "Terra"@en ;
+    skos:notation "Terra" .
+
+ffv:Aqua a ffonto:Satellite ;
+    skos:prefLabel "Aqua"@en ;
+    skos:notation "Aqua" .
+
+ffv:SuomiNPP a ffonto:Satellite ;
+    skos:prefLabel "Suomi NPP"@en ;
+    skos:notation "N" .
+
+ffv:NOAA20 a ffonto:Satellite ;
+    skos:prefLabel "NOAA-20"@en ;
+    skos:notation "N20" .
+
+ffv:NOAA21 a ffonto:Satellite ;
+    skos:prefLabel "NOAA-21"@en ;
+    skos:notation "N21" .
+
+ffv:MODIS a ffonto:Instrument ;
+    skos:prefLabel "MODIS"@en ;
+    skos:notation "MODIS" .
+
+ffv:VIIRS a ffonto:Instrument ;
+    skos:prefLabel "VIIRS"@en ;
+    skos:notation "VIIRS" .
+
+ffv:SourceFIRMS a ffonto:DataSource ;
+    skos:prefLabel "NASA FIRMS"@en ;
+    skos:notation "FIRMS" .
+
+ffv:SourceWFIGS a ffonto:DataSource ;
+    skos:prefLabel "NIFC WFIGS"@en ;
+    skos:notation "WFIGS" .
+
+ffv:SourceGHCNh a ffonto:DataSource ;
+    skos:prefLabel "NOAA GHCNh"@en ;
+    skos:notation "GHCNh" .
+
+ffv:SourceHIFLD a ffonto:DataSource ;
+    skos:prefLabel "HIFLD (archived public copies)"@en ;
+    skos:notation "HIFLD" .

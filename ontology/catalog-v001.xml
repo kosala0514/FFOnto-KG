@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+  <uri name="http://purl.org/ffonto/module/core" uri="modules/core.ttl"/>
+  <uri name="http://purl.org/ffonto/module/event" uri="modules/event.ttl"/>
+  <uri name="http://purl.org/ffonto/module/weather" uri="modules/weather.ttl"/>
+  <uri name="http://purl.org/ffonto/module/fuel" uri="modules/fuel.ttl"/>
+  <uri name="http://purl.org/ffonto/module/assets" uri="modules/assets.ttl"/>
+  <uri name="http://purl.org/ffonto/module/detection" uri="modules/detection.ttl"/>
+  <uri name="http://purl.org/ffonto/module/danger" uri="modules/danger.ttl"/>
+  <uri name="http://purl.org/ffonto/module/projection" uri="modules/projection.ttl"/>
+  <uri name="http://purl.org/ffonto/vocab" uri="vocab/ffonto-vocab.ttl"/>
+</catalog>

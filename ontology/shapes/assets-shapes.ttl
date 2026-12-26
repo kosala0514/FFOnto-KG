@@ -1,0 +1,26 @@
+@prefix ffonto: <http://purl.org/ffonto#> .
+@prefix ffv: <http://purl.org/ffonto/vocab#> .
+@prefix ffsh: <http://purl.org/ffonto/shapes#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<http://purl.org/ffonto/shapes/assets> a owl:Ontology ;
+    dcterms:title "FFOnto assets shapes" .
+
+ffsh:FacilityShape a sh:NodeShape ;
+    sh:targetClass ffonto:Facility ;
+    sh:property [ sh:path ffonto:identifier ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path rdfs:label ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path geo:hasGeometry ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+ffsh:HospitalShape a sh:NodeShape ;
+    sh:targetClass ffonto:Hospital ;
+    sh:property [ sh:path ffonto:beds ; sh:datatype xsd:integer ; sh:maxCount 1 ; sh:minInclusive 0 ] .
+
+ffsh:SchoolShape a sh:NodeShape ;
+    sh:targetClass ffonto:School ;
+    sh:property [ sh:path ffonto:enrollment ; sh:datatype xsd:integer ; sh:maxCount 1 ; sh:minInclusive 0 ] .

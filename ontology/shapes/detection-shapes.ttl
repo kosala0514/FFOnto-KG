@@ -1,0 +1,33 @@
+@prefix ffonto: <http://purl.org/ffonto#> .
+@prefix ffv: <http://purl.org/ffonto/vocab#> .
+@prefix ffsh: <http://purl.org/ffonto/shapes#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<http://purl.org/ffonto/shapes/detection> a owl:Ontology ;
+    dcterms:title "FFOnto detection shapes" .
+
+ffsh:ThermalHotspotShape a sh:NodeShape ;
+    sh:targetClass ffonto:ThermalHotspot ;
+    sh:property [ sh:path ffonto:identifier ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path geo:hasGeometry ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ffonto:acquiredAt ; sh:datatype xsd:dateTime ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ffonto:frpMW ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minInclusive 0 ] ;
+    sh:property [ sh:path ffonto:brightnessK ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minInclusive 0 ] ;
+    sh:property [ sh:path ffonto:scanKm ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minInclusive 0 ] ;
+    sh:property [ sh:path ffonto:trackKm ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minInclusive 0 ] ;
+    sh:property [ sh:path ffonto:dayNight ; sh:class ffonto:DayNight ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ffonto:confidenceClass ; sh:class ffonto:ConfidenceClass ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ffonto:hotspotType ; sh:class ffonto:HotspotType ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ffonto:detectedBySatellite ; sh:class ffonto:Satellite ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ffonto:detectedByInstrument ; sh:class ffonto:Instrument ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+ffsh:HotspotAssociationShape a sh:NodeShape ;
+    sh:targetClass ffonto:HotspotAssociation ;
+    sh:property [ sh:path ffonto:linkedFeature ; sh:class ffonto:ThermalHotspot ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ffonto:measuredFrom ; sh:hasValue ffv:FromPerimeter ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ffonto:afterContainment ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ] .

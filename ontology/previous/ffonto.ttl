@@ -1,0 +1,395 @@
+@prefix ffonto: <http://purl.org/ffonto#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+
+<http://purl.org/ffonto> a owl:Ontology ;
+    dcterms:title "FFOnto: wildfire knowledge graph ontology" ;
+    rdfs:comment "Times are UTC. Geometries are WGS84 WKT. Link distances are measured in EPSG:3310." .
+
+
+### Classes
+
+ffonto:FireIncident a owl:Class ;
+    rdfs:subClassOf geo:Feature ;
+    rdfs:label "FireIncident" ;
+    rdfs:comment "A fire recorded by NIFC WFIGS." .
+
+ffonto:Wildfire a owl:Class ;
+    rdfs:subClassOf ffonto:FireIncident ;
+    rdfs:label "Wildfire" ;
+    rdfs:comment "Incident type category WF." .
+
+ffonto:PrescribedFire a owl:Class ;
+    rdfs:subClassOf ffonto:FireIncident ;
+    rdfs:label "PrescribedFire" ;
+    rdfs:comment "Incident type category RX." .
+
+ffonto:FireComplex a owl:Class ;
+    rdfs:subClassOf ffonto:FireIncident ;
+    rdfs:label "FireComplex" ;
+    rdfs:comment "Incident type category CX." .
+
+ffonto:FirePerimeter a owl:Class ;
+    rdfs:subClassOf geo:Feature ;
+    rdfs:label "FirePerimeter" ;
+    rdfs:comment "Mapped footprint of a fire, often a final perimeter, not the extent at a given time." .
+
+ffonto:ThermalHotspot a owl:Class ;
+    rdfs:subClassOf geo:Feature ;
+    rdfs:label "ThermalHotspot" ;
+    rdfs:comment "A FIRMS thermal detection. Not necessarily a wildfire." .
+
+ffonto:Satellite a owl:Class ;
+    rdfs:subClassOf sosa:Platform ;
+    rdfs:label "Satellite" ;
+    rdfs:comment "Satellite carrying a fire sensor." .
+
+ffonto:Instrument a owl:Class ;
+    rdfs:subClassOf sosa:Sensor ;
+    rdfs:label "Instrument" ;
+    rdfs:comment "VIIRS or MODIS." .
+
+ffonto:WeatherStation a owl:Class ;
+    rdfs:subClassOf geo:Feature, sosa:Platform ;
+    rdfs:label "WeatherStation" ;
+    rdfs:comment "NOAA GHCNh station." .
+
+ffonto:WeatherObservation a owl:Class ;
+    rdfs:label "WeatherObservation" ;
+    rdfs:comment "Values reported by one station at one time." .
+
+ffonto:Facility a owl:Class ;
+    rdfs:subClassOf geo:Feature ;
+    rdfs:label "Facility" ;
+    rdfs:comment "A mapped facility." .
+
+ffonto:VulnerableFacility a owl:Class ;
+    rdfs:subClassOf ffonto:Facility ;
+    rdfs:label "VulnerableFacility" ;
+    rdfs:comment "Facility whose occupants need extra help to evacuate." .
+
+ffonto:Hospital a owl:Class ;
+    rdfs:subClassOf ffonto:VulnerableFacility ;
+    rdfs:label "Hospital" ;
+    rdfs:comment "Hospital." .
+
+ffonto:School a owl:Class ;
+    rdfs:subClassOf ffonto:VulnerableFacility ;
+    rdfs:label "School" ;
+    rdfs:comment "School." .
+
+ffonto:PublicSchool a owl:Class ;
+    rdfs:subClassOf ffonto:School ;
+    rdfs:label "PublicSchool" ;
+    rdfs:comment "Public school." .
+
+ffonto:PrivateSchool a owl:Class ;
+    rdfs:subClassOf ffonto:School ;
+    rdfs:label "PrivateSchool" ;
+    rdfs:comment "Private school." .
+
+ffonto:FireStation a owl:Class ;
+    rdfs:subClassOf ffonto:Facility ;
+    rdfs:label "FireStation" ;
+    rdfs:comment "Fire station." .
+
+ffonto:ProximityLink a owl:Class ;
+    rdfs:label "ProximityLink" ;
+    rdfs:comment "Precomputed relation between one fire and one nearby thing, with its distance." .
+
+ffonto:FacilityLink a owl:Class ;
+    rdfs:subClassOf ffonto:ProximityLink ;
+    rdfs:label "FacilityLink" ;
+    rdfs:comment "Fire to facility." .
+
+ffonto:HotspotLink a owl:Class ;
+    rdfs:subClassOf ffonto:ProximityLink ;
+    rdfs:label "HotspotLink" ;
+    rdfs:comment "Fire perimeter to hotspot." .
+
+ffonto:StationLink a owl:Class ;
+    rdfs:subClassOf ffonto:ProximityLink ;
+    rdfs:label "StationLink" ;
+    rdfs:comment "Fire to weather station." .
+
+ffonto:DataSource a owl:Class ;
+    rdfs:label "DataSource" ;
+    rdfs:comment "Dataset a record came from." .
+
+
+### Value classes (members are in ffonto-vocab.ttl)
+
+ffonto:ConfidenceClass a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "ConfidenceClass" .
+
+ffonto:DayNight a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "DayNight" .
+
+ffonto:HotspotType a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "HotspotType" .
+
+ffonto:SpatialRelationType a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "SpatialRelationType" .
+
+ffonto:MeasurementOrigin a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "MeasurementOrigin" .
+
+ffonto:FireBehavior a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "FireBehavior" .
+
+### Object properties
+
+ffonto:hasPerimeter a owl:ObjectProperty ;
+    rdfs:domain ffonto:FireIncident ;
+    rdfs:range ffonto:FirePerimeter ;
+    rdfs:comment "Mapped footprint of the fire." .
+
+ffonto:detectedBySatellite a owl:ObjectProperty ;
+    rdfs:domain ffonto:ThermalHotspot ;
+    rdfs:range ffonto:Satellite ;
+    rdfs:comment "Satellite that made the detection." .
+
+ffonto:detectedByInstrument a owl:ObjectProperty ;
+    rdfs:domain ffonto:ThermalHotspot ;
+    rdfs:range ffonto:Instrument ;
+    rdfs:comment "Sensor that made the detection." .
+
+ffonto:observedByStation a owl:ObjectProperty ;
+    rdfs:domain ffonto:WeatherObservation ;
+    rdfs:range ffonto:WeatherStation ;
+    rdfs:comment "Station that reported the values." .
+
+ffonto:linkedFire a owl:ObjectProperty ;
+    rdfs:domain ffonto:ProximityLink ;
+    rdfs:range ffonto:FireIncident ;
+    rdfs:comment "Fire side of the link." .
+
+ffonto:linkedFacility a owl:ObjectProperty ;
+    rdfs:domain ffonto:FacilityLink ;
+    rdfs:range ffonto:Facility ;
+    rdfs:comment "Facility side of the link." .
+
+ffonto:linkedHotspot a owl:ObjectProperty ;
+    rdfs:domain ffonto:HotspotLink ;
+    rdfs:range ffonto:ThermalHotspot ;
+    rdfs:comment "Hotspot side of the link." .
+
+ffonto:linkedStation a owl:ObjectProperty ;
+    rdfs:domain ffonto:StationLink ;
+    rdfs:range ffonto:WeatherStation ;
+    rdfs:comment "Station side of the link." .
+
+ffonto:fromSource a owl:ObjectProperty ;
+    rdfs:range ffonto:DataSource ;
+    rdfs:comment "Dataset the record came from." .
+
+
+### Data properties
+
+ffonto:identifier a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Source identifier (IrwinID, hotspot_id, station_id, NCESID or ID)." .
+
+ffonto:county a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:comment "County name." .
+
+ffonto:elevationM a owl:DatatypeProperty ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "Elevation in metres." .
+
+ffonto:uniqueFireIdentifier a owl:DatatypeProperty ;
+    rdfs:domain ffonto:FireIncident ;
+    rdfs:range xsd:string ;
+    rdfs:comment "UniqueFireIdentifier." .
+
+ffonto:discoveredAt a owl:DatatypeProperty ;
+    rdfs:domain ffonto:FireIncident ;
+    rdfs:range xsd:dateTime ;
+    rdfs:comment "FireDiscoveryDateTime." .
+
+ffonto:containedAt a owl:DatatypeProperty ;
+    rdfs:domain ffonto:FireIncident ;
+    rdfs:range xsd:dateTime ;
+    rdfs:comment "ContainmentDateTime." .
+
+ffonto:sizeHa a owl:DatatypeProperty ;
+    rdfs:domain ffonto:FireIncident ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "IncidentSize in hectares." .
+
+ffonto:percentContained a owl:DatatypeProperty ;
+    rdfs:domain ffonto:FireIncident ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "PercentContained, 0 to 100." .
+
+ffonto:fireBehavior a owl:ObjectProperty ;
+    rdfs:domain ffonto:FireIncident ;
+    rdfs:range ffonto:FireBehavior ;
+    rdfs:comment "FireBehaviorGeneral." .
+
+ffonto:areaHa a owl:DatatypeProperty ;
+    rdfs:domain ffonto:FirePerimeter ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "Area computed from the geometry." .
+
+ffonto:mappedAt a owl:DatatypeProperty ;
+    rdfs:domain ffonto:FirePerimeter ;
+    rdfs:range xsd:dateTime ;
+    rdfs:comment "poly_PolygonDateTime." .
+
+ffonto:geometryRepaired a owl:DatatypeProperty ;
+    rdfs:domain ffonto:FirePerimeter ;
+    rdfs:range xsd:boolean ;
+    rdfs:comment "True if preprocessing repaired the polygon." .
+
+ffonto:acquiredAt a owl:DatatypeProperty ;
+    rdfs:domain ffonto:ThermalHotspot ;
+    rdfs:range xsd:dateTime ;
+    rdfs:comment "Satellite acquisition time." .
+
+ffonto:confidenceClass a owl:ObjectProperty ;
+    rdfs:domain ffonto:ThermalHotspot ;
+    rdfs:range ffonto:ConfidenceClass ;
+    rdfs:comment "low, nominal or high." .
+
+ffonto:confidenceRaw a owl:DatatypeProperty ;
+    rdfs:domain ffonto:ThermalHotspot ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Value as published." .
+
+ffonto:frpMW a owl:DatatypeProperty ;
+    rdfs:domain ffonto:ThermalHotspot ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "Fire radiative power in megawatts." .
+
+ffonto:brightnessK a owl:DatatypeProperty ;
+    rdfs:domain ffonto:ThermalHotspot ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "Primary brightness temperature in kelvin (VIIRS I4 or MODIS)." .
+
+ffonto:scanKm a owl:DatatypeProperty ;
+    rdfs:domain ffonto:ThermalHotspot ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "Pixel size along scan." .
+
+ffonto:trackKm a owl:DatatypeProperty ;
+    rdfs:domain ffonto:ThermalHotspot ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "Pixel size along track." .
+
+ffonto:dayNight a owl:ObjectProperty ;
+    rdfs:domain ffonto:ThermalHotspot ;
+    rdfs:range ffonto:DayNight ;
+    rdfs:comment "D or N." .
+
+ffonto:hotspotType a owl:ObjectProperty ;
+    rdfs:domain ffonto:ThermalHotspot ;
+    rdfs:range ffonto:HotspotType ;
+    rdfs:comment "0 vegetation fire, 1 volcano, 2 other static land source, 3 offshore." .
+
+ffonto:observedAt a owl:DatatypeProperty ;
+    rdfs:domain ffonto:WeatherObservation ;
+    rdfs:range xsd:dateTime ;
+    rdfs:comment "Observation time." .
+
+ffonto:temperatureC a owl:DatatypeProperty ;
+    rdfs:domain ffonto:WeatherObservation ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "Air temperature, degrees Celsius." .
+
+ffonto:relativeHumidityPct a owl:DatatypeProperty ;
+    rdfs:domain ffonto:WeatherObservation ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "Relative humidity, percent." .
+
+ffonto:windSpeedMs a owl:DatatypeProperty ;
+    rdfs:domain ffonto:WeatherObservation ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "Wind speed, metres per second." .
+
+ffonto:windDirectionDeg a owl:DatatypeProperty ;
+    rdfs:domain ffonto:WeatherObservation ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "Direction the wind comes from, degrees." .
+
+ffonto:windGustMs a owl:DatatypeProperty ;
+    rdfs:domain ffonto:WeatherObservation ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "Wind gust, metres per second." .
+
+ffonto:precipitationMm a owl:DatatypeProperty ;
+    rdfs:domain ffonto:WeatherObservation ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "Precipitation, millimetres." .
+
+ffonto:address a owl:DatatypeProperty ;
+    rdfs:domain ffonto:Facility ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Street address." .
+
+ffonto:city a owl:DatatypeProperty ;
+    rdfs:domain ffonto:Facility ;
+    rdfs:range xsd:string ;
+    rdfs:comment "City." .
+
+ffonto:telephone a owl:DatatypeProperty ;
+    rdfs:domain ffonto:Facility ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Telephone number." .
+
+ffonto:beds a owl:DatatypeProperty ;
+    rdfs:domain ffonto:Hospital ;
+    rdfs:range xsd:integer ;
+    rdfs:comment "Number of beds." .
+
+ffonto:traumaLevel a owl:DatatypeProperty ;
+    rdfs:domain ffonto:Hospital ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Trauma level." .
+
+ffonto:enrollment a owl:DatatypeProperty ;
+    rdfs:domain ffonto:School ;
+    rdfs:range xsd:integer ;
+    rdfs:comment "Enrolled students." .
+
+ffonto:distanceKm a owl:DatatypeProperty ;
+    rdfs:domain ffonto:ProximityLink ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "Straight-line distance, 0 inside the perimeter." .
+
+ffonto:spatialRelation a owl:ObjectProperty ;
+    rdfs:domain ffonto:ProximityLink ;
+    rdfs:range ffonto:SpatialRelationType ;
+    rdfs:comment "inside or within_distance." .
+
+ffonto:measuredFrom a owl:ObjectProperty ;
+    rdfs:domain ffonto:ProximityLink ;
+    rdfs:range ffonto:MeasurementOrigin ;
+    rdfs:comment "perimeter or incident_point." .
+
+ffonto:distanceRank a owl:DatatypeProperty ;
+    rdfs:domain ffonto:ProximityLink ;
+    rdfs:range xsd:integer ;
+    rdfs:comment "1 is nearest: per fire and facility type, per fire for stations, per hotspot for hotspots." .
+
+ffonto:afterContainment a owl:DatatypeProperty ;
+    rdfs:domain ffonto:HotspotLink ;
+    rdfs:range xsd:boolean ;
+    rdfs:comment "Detected after the containment time." .
+
+
+### Disjointness
+[] a owl:AllDisjointClasses ;
+    owl:members ( ffonto:FireIncident ffonto:FirePerimeter ffonto:ThermalHotspot ffonto:WeatherStation ffonto:WeatherObservation ffonto:Facility ffonto:ProximityLink ) .

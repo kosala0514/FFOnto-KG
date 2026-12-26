@@ -1,0 +1,18 @@
+@prefix ffonto: <http://purl.org/ffonto#> .
+@prefix ffv: <http://purl.org/ffonto/vocab#> .
+@prefix ffsh: <http://purl.org/ffonto/shapes#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<http://purl.org/ffonto/shapes/links> a owl:Ontology ;
+    dcterms:title "FFOnto links shapes" .
+
+ffsh:FireLinkShape a sh:NodeShape ;
+    sh:targetClass ffonto:ProximityLink ;
+    sh:property [ sh:path ffonto:referenceFeature ; sh:class ffonto:FireIncident ] ;
+    sh:property [ sh:path ffonto:linkedFeature ; sh:or ( [ sh:class ffonto:Facility ]
+            [ sh:class ffonto:WeatherStation ] [ sh:class ffonto:ThermalHotspot ] ) ] .

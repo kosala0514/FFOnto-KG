@@ -1,0 +1,39 @@
+@prefix ffonto: <http://purl.org/ffonto#> .
+@prefix ffv: <http://purl.org/ffonto/vocab#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+<http://purl.org/ffonto/module/fuel> a owl:Ontology ;
+    dcterms:title "FFOnto fuel module" ;
+    owl:imports <http://purl.org/ffonto/module/core> .
+
+ffonto:FuelModel a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "FuelModel" ;
+    rdfs:comment "Standard fire behaviour fuel model." .
+
+ffonto:LiveFuelMoisture a owl:Class ;
+    rdfs:label "LiveFuelMoisture" ;
+    rdfs:comment "Declared from the module design; no data yet." .
+
+ffonto:DeadFuelMoisture a owl:Class ;
+    rdfs:label "DeadFuelMoisture" ;
+    rdfs:comment "Declared from the module design; no data yet." .
+
+ffonto:Species a owl:Class ;
+    rdfs:label "Species" ;
+    rdfs:comment "Declared from the module design; no data yet." .
+
+ffonto:Canopy a owl:Class ;
+    rdfs:label "Canopy" ;
+    rdfs:comment "Declared from the module design; no data yet." .
+
+ffonto:Slope a owl:Class ;
+    rdfs:label "Slope" ;
+    rdfs:comment "Declared from the module design; no data yet." .

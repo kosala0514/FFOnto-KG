@@ -1,0 +1,31 @@
+@prefix ffonto: <http://purl.org/ffonto#> .
+@prefix ffv: <http://purl.org/ffonto/vocab#> .
+@prefix ffsh: <http://purl.org/ffonto/shapes#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<http://purl.org/ffonto/shapes/core> a owl:Ontology ;
+    dcterms:title "FFOnto core shapes" .
+
+ffsh:GeometryShape a sh:NodeShape ;
+    sh:targetSubjectsOf geo:hasGeometry ;
+    sh:property [ sh:path geo:hasGeometry ; sh:maxCount 1 ; sh:node ffsh:WktGeometryShape ] .
+
+ffsh:WktGeometryShape a sh:NodeShape ;
+    rdfs:comment "A geometry has exactly one WKT value." ;
+    sh:property [ sh:path geo:asWKT ; sh:datatype geo:wktLiteral ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+ffsh:ProximityLinkShape a sh:NodeShape ;
+    sh:targetClass ffonto:ProximityLink ;
+    sh:property [ sh:path ffonto:referenceFeature ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ffonto:linkedFeature ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ffonto:distanceKm ; sh:datatype xsd:decimal ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ] ;
+    sh:property [ sh:path ffonto:spatialRelation ; sh:class ffonto:SpatialRelationType ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ffonto:measuredFrom ; sh:class ffonto:MeasurementOrigin ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ffonto:distanceRank ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:or ( [ sh:not [ sh:property [ sh:path ffonto:spatialRelation ; sh:hasValue ffv:Inside ] ] ]
+            [ sh:property [ sh:path ffonto:distanceKm ; sh:maxInclusive 0 ] ] ) .

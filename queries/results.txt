@@ -1,0 +1,55 @@
+== cq1_discovery_first_hotspot.rq: 1 rows in 0.0 s
+?name   ?discovered     ?firstHotspotTime       ?satellite      ?hotspot        ?distanceKm
+ELEPHANT        "2026-07-11T20:27:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>     "2026-07-11T21:22:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>    "NOAA-20"@en    <http://purl.org/ffonto/data/hotspot/HS0001547>        0.0
+
+== cq2_type_size_containment.rq: 1 rows in 0.0 s
+?name   ?type   ?sizeHa ?containedAt    ?status ?percentContained       ?behaviour
+ELEPHANT        <http://purl.org/ffonto#Wildfire>       5637.271        "2026-08-01T01:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>    "out"@en        100.0   "minimal"@en
+
+== cq3_activity_trend.rq: 2 rows in 0.0 s
+?sensor ?prevCount      ?lastCount      ?countTrend     ?prevFRP        ?lastFRP        ?frpTrend
+<http://purl.org/ffonto/vocab#MODIS>    0       1       increasing      0       79.1    increasing
+<http://purl.org/ffonto/vocab#VIIRS>    27      4       decreasing      217.39  12.56   decreasing
+
+== cq4_weather_at_site.rq: 5 rows in 0.1 s
+?variable       ?value  ?stationName    ?stationKm      ?observedAt     ?minutesFromT   ?method?source
+temperature (C) 28.0    TRUCKEE AP      4.549E1 "2026-07-15T23:50:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>    10.0    "station observation"@en        "NOAA GHCNh"@en
+relative humidity (%)   23.0    TRUCKEE AP      4.549E1 "2026-07-15T23:50:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>    10.0    "station observation"@en        "NOAA GHCNh"@en
+wind speed (m/s)        3.6     TRUCKEE AP      4.549E1 "2026-07-15T23:50:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>    10.0    "station observation"@en        "NOAA GHCNh"@en
+wind direction (deg)    220.0   TRUCKEE AP      4.549E1 "2026-07-15T23:50:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>    10.0    "station observation"@en        "NOAA GHCNh"@en
+precipitation (mm)      0.0     SIERRAVILLE RS  2.662E1 "2026-07-16T00:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>    0.0     "station observation"@en        "NOAA GHCNh"@en
+
+== cq5_schools_hospitals.rq: 6 rows in 0.0 s
+?rank   ?type   ?name   ?city   ?distanceKm     ?relation
+1       <http://purl.org/ffonto#Hospital>       EASTERN PLUMAS HOSPITAL-LOYALTON CAMPUS LOYALTON       3.564   "within distance"@en
+1       <http://purl.org/ffonto#School> SIERRA PASS (CONTINUATION)      LOYALTON        3.644 "within distance"@en
+2       <http://purl.org/ffonto#School> LOYALTON HIGH   LOYALTON        3.646   "within distance"@en
+3       <http://purl.org/ffonto#School> SIERRA COUNTY SPECIAL EDUCATION LOYALTON        3.722 "within distance"@en
+4       <http://purl.org/ffonto#School> SIERRA COUNTY OPPORTUNITY       LOYALTON        3.785 "within distance"@en
+5       <http://purl.org/ffonto#School> LOYALTON ELEMENTARY     LOYALTON        3.814   "within distance"@en
+
+== cq6_hotspots_near_site.rq: 5 rows in 0.0 s
+?hotspot        ?lat    ?lon    ?time   ?satellite      ?confidence     ?frpMW  ?hotspotType  ?distanceKm
+<http://purl.org/ffonto/data/hotspot/HS0001779> "39.72929"      "-120.12706"    "2026-07-14T21:12:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>    "NOAA-21"@en    "low"@en        10.37 "presumed vegetation fire"@en    2.5E-1
+<http://purl.org/ffonto/data/hotspot/HS0001796> "39.7241"       "-120.1202"     "2026-07-14T23:17:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>    "Aqua"@en       "high"@en       79.1  "presumed vegetation fire"@en    7.2E-1
+<http://purl.org/ffonto/data/hotspot/HS0001808> "39.72647"      "-120.12141"    "2026-07-15T09:31:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>    "NOAA-21"@en    "nominal"@en    0.78  "presumed vegetation fire"@en    4.4E-1
+<http://purl.org/ffonto/data/hotspot/HS0001809> "39.72711"      "-120.12773"    "2026-07-15T09:31:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>    "NOAA-21"@en    "nominal"@en    0.78  "presumed vegetation fire"@en    4.2E-1
+<http://purl.org/ffonto/data/hotspot/HS0001829> "39.72982"      "-120.12423"    "2026-07-15T10:25:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>    "NOAA-20"@en    "nominal"@en    0.63  "presumed vegetation fire"@en    0.0E0
+
+== cq7_hotspots_near_perimeter.rq: 5 rows in 0.0 s
+?hotspot        ?time   ?fireName       ?discovered     ?relation       ?perimeterKm
+<http://purl.org/ffonto/data/hotspot/HS0001779> "2026-07-14T21:12:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>    ELEPHANT        "2026-07-11T20:27:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>    "inside"@en     0.0
+<http://purl.org/ffonto/data/hotspot/HS0001796> "2026-07-14T23:17:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>    ELEPHANT        "2026-07-11T20:27:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>    "inside"@en     0.0
+<http://purl.org/ffonto/data/hotspot/HS0001808> "2026-07-15T09:31:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>    ELEPHANT        "2026-07-11T20:27:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>    "inside"@en     0.0
+<http://purl.org/ffonto/data/hotspot/HS0001809> "2026-07-15T09:31:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>    ELEPHANT        "2026-07-11T20:27:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>    "inside"@en     0.0
+<http://purl.org/ffonto/data/hotspot/HS0001829> "2026-07-15T10:25:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>    ELEPHANT        "2026-07-11T20:27:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>    "inside"@en     0.0
+
+== cq8_fire_stations.rq: 3 rows in 0.0 s
+?rank   ?type   ?name   ?city   ?distanceKm     ?relation
+1       <http://purl.org/ffonto#FireStation>    LOYALTON FIRE DEPARTMENT        LOYALTON      3.929    "within distance"@en
+2       <http://purl.org/ffonto#FireStation>    SIERRA VALLEY FIRE PROTECTION DISTRICT  CHILCOOT       4.711   "within distance"@en
+3       <http://purl.org/ffonto#FireStation>    LOYALTON FIRE DEPARTMENT STATION 2      LOYALTON       5.539   "within distance"@en
+
+== cq9_day_or_night.rq: 1 rows in 0.0 s
+?detection      ?time   ?dayNight
+<http://purl.org/ffonto/data/hotspot/HS0000001> "2026-07-01T08:53:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>    "night"@en
