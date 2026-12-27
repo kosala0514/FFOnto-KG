@@ -7,8 +7,11 @@ breaks the shapes. Each file goes into its own named graph, which is replaced on
 every run, so rerunning does not duplicate data. Standard library only. Run from
 the project folder.
 
-    python3 mapping/load_graphdb.py
+    python3 mapping/load_graphdb.py                     # Phase 1, then Phase 2
     python3 mapping/load_graphdb.py --reload-shapes     # after editing shapes
+
+The Phase 2 files in knowledge_graph/phase2/ (from map_phase2_to_rdf.py) are
+loaded after Phase 1, if that folder exists.
 
 Two kinds of rule are left out of GraphDB and checked only by validate.py:
 warnings, so that blank source fields do not block a load, and
@@ -32,6 +35,10 @@ SHAPE_GRAPH = "http://rdf4j.org/schema/rdf4j#SHACLShapeGraph"
 
 # Parents before the files that refer to them: each load is validated at once.
 DATA_ORDER = ["fires", "hotspots", "stations", "facilities", "weather", "links"]
+# Site S comes first: wind, fire history and fuel site links point to it. Phase 2
+# also points to fire E, so Phase 1 must already be loaded.
+PHASE2_ORDER = ["site", "fuel_models", "wind", "dead_fuel", "fire_history",
+                "roads", "land_areas", "live_fuel"]
 # Large files with no references inside the file, so safe to send in pieces.
 SPLIT = {"weather", "links"}
 BATCH = 20000  # resources per transaction
@@ -147,6 +154,9 @@ def files_to_load(ontology, data):
               for p in sorted(ontology.glob("modules/*.ttl"))]
     pairs += [("vocab", ontology / "vocab/ffonto-vocab.ttl")]
     pairs += [(f"data/{name}", data / f"{name}.ttl") for name in DATA_ORDER]
+    if (data / "phase2").is_dir():
+        pairs += [(f"data/phase2/{name}", data / "phase2" / f"{name}.ttl")
+                  for name in PHASE2_ORDER]
     return [(GRAPH_NS + name, path) for name, path in pairs]
 
 
@@ -222,16 +232,19 @@ def main():
                 "validation' ticked,\nthen rerun with --repository <its ID>.")
     print("SHACL validation is active.")
 
-    # Triple counts written by map_to_rdf.py, to check each data graph.
-    summary = args.data / "summary.json"
-    expected = (json.loads(summary.read_text(encoding="utf-8"))["triples"]
-                if summary.is_file() else {})
+    # Triple counts written by the mapping scripts, to check each data graph.
+    expected = {}
+    for folder in (args.data, args.data / "phase2"):
+        summary = folder / "summary.json"
+        if summary.is_file():
+            counts = json.loads(summary.read_text(encoding="utf-8"))["triples"]
+            expected.update({folder / f"{k}.ttl": v for k, v in counts.items()})
     mismatched = []
     for graph, path in pairs:
         print(f"Loading {path}...", flush=True)
         load(db, args.repository, graph, path)
         stored = db.size(args.repository, graph)
-        want = expected.get(path.stem) if path.parent == args.data else None
+        want = expected.get(path)
         print(f"  {stored} triples" + (f" (expected {want})" if want else ""))
         if want and stored != want:
             mismatched.append(path.name)

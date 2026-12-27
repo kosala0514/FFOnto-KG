@@ -86,24 +86,54 @@ ffonto:PopulatedPlace a owl:Class ;
 ffonto:Road a owl:Class ;
     rdfs:subClassOf geo:Feature ;
     rdfs:label "Road" ;
-    rdfs:comment "Declared from the module design; no data yet." .
+    rdfs:comment "A road segment." .
 
 ffonto:LandArea a owl:Class ;
     rdfs:subClassOf ffonto:Area ;
     rdfs:label "LandArea" ;
-    rdfs:comment "Declared from the module design; no data yet." .
+    rdfs:comment "A mapped area of land." .
 
 ffonto:Forest a owl:Class ;
     rdfs:subClassOf ffonto:LandArea ;
     rdfs:label "Forest" ;
-    rdfs:comment "Declared from the module design; no data yet." .
+    rdfs:comment "Forest land." .
 
 ffonto:ProtectedArea a owl:Class ;
     rdfs:subClassOf ffonto:LandArea ;
     rdfs:label "ProtectedArea" ;
-    rdfs:comment "Declared from the module design; no data yet." .
+    rdfs:comment "Land managed for protection, including national forests." .
 
 ffonto:LandUseArea a owl:Class ;
     rdfs:subClassOf ffonto:LandArea ;
     rdfs:label "LandUseArea" ;
     rdfs:comment "Declared from the module design; no data yet." .
+
+ffonto:roadType a owl:DatatypeProperty ;
+    rdfs:comment "OpenStreetMap highway value." ;
+    rdfs:domain ffonto:Road ;
+    rdfs:range xsd:string .
+
+ffonto:roadRef a owl:DatatypeProperty ;
+    rdfs:comment "Road number." ;
+    rdfs:domain ffonto:Road ;
+    rdfs:range xsd:string .
+
+ffonto:designationType a owl:DatatypeProperty ;
+    rdfs:comment "PAD-US designation type code." ;
+    rdfs:domain ffonto:ProtectedArea ;
+    rdfs:range xsd:string .
+
+ffonto:landAreaHa a owl:DatatypeProperty ;
+    rdfs:comment "Area computed from the geometry." ;
+    rdfs:domain ffonto:LandArea ;
+    rdfs:range xsd:decimal .
+
+ffonto:overlapHa a owl:DatatypeProperty ;
+    rdfs:comment "Area shared with the reference feature." ;
+    rdfs:domain ffonto:ProximityLink ;
+    rdfs:range xsd:decimal .
+
+ffonto:sameAreaAs a owl:ObjectProperty ;
+    rdfs:comment "The same land area mapped by another source." ;
+    rdfs:domain ffonto:LandArea ;
+    rdfs:range ffonto:LandArea .

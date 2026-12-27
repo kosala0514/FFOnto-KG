@@ -223,201 +223,241 @@ ffv:FuelModelScheme a skos:ConceptScheme ;
 
 ffv:FuelGR1 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "Short, sparse, dry climate grass."@en ;
     skos:prefLabel "GR1"@en ;
     skos:notation "GR1" .
 
 ffv:FuelGR2 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "Low load, dry climate grass."@en ;
     skos:prefLabel "GR2"@en ;
     skos:notation "GR2" .
 
 ffv:FuelGR3 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "Low load, very coarse, humid climate grass."@en ;
     skos:prefLabel "GR3"@en ;
     skos:notation "GR3" .
 
 ffv:FuelGR4 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "Moderate load, dry climate grass."@en ;
     skos:prefLabel "GR4"@en ;
     skos:notation "GR4" .
 
 ffv:FuelGR5 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "Low load, humid climate grass."@en ;
     skos:prefLabel "GR5"@en ;
     skos:notation "GR5" .
 
 ffv:FuelGR6 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "Moderate load, humid climate grass."@en ;
     skos:prefLabel "GR6"@en ;
     skos:notation "GR6" .
 
 ffv:FuelGR7 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "High load, dry climate grass."@en ;
     skos:prefLabel "GR7"@en ;
     skos:notation "GR7" .
 
 ffv:FuelGR8 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "High load, very coarse, humid climate grass."@en ;
     skos:prefLabel "GR8"@en ;
     skos:notation "GR8" .
 
 ffv:FuelGR9 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "Very high load, humid climate grass."@en ;
     skos:prefLabel "GR9"@en ;
     skos:notation "GR9" .
 
 ffv:FuelGS1 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "Low load, dry climate grass-shrub."@en ;
     skos:prefLabel "GS1"@en ;
     skos:notation "GS1" .
 
 ffv:FuelGS2 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "Moderate load, dry climate grass-shrub."@en ;
     skos:prefLabel "GS2"@en ;
     skos:notation "GS2" .
 
 ffv:FuelGS3 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "Moderate load, humid climate grass-shrub."@en ;
     skos:prefLabel "GS3"@en ;
     skos:notation "GS3" .
 
 ffv:FuelGS4 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "High load, humid climate grass-shrub."@en ;
     skos:prefLabel "GS4"@en ;
     skos:notation "GS4" .
 
 ffv:FuelSH1 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "Low load, dry climate shrub."@en ;
     skos:prefLabel "SH1"@en ;
     skos:notation "SH1" .
 
 ffv:FuelSH2 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "Moderate load, dry climate shrub."@en ;
     skos:prefLabel "SH2"@en ;
     skos:notation "SH2" .
 
 ffv:FuelSH3 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "Moderate load, humid climate shrub."@en ;
     skos:prefLabel "SH3"@en ;
     skos:notation "SH3" .
 
 ffv:FuelSH4 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "Low load, humid climate timber-shrub."@en ;
     skos:prefLabel "SH4"@en ;
     skos:notation "SH4" .
 
 ffv:FuelSH5 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "High load, dry climate shrub."@en ;
     skos:prefLabel "SH5"@en ;
     skos:notation "SH5" .
 
 ffv:FuelSH6 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "Low load, humid climate shrub."@en ;
     skos:prefLabel "SH6"@en ;
     skos:notation "SH6" .
 
 ffv:FuelSH7 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "Very high load, dry climate shrub."@en ;
     skos:prefLabel "SH7"@en ;
     skos:notation "SH7" .
 
 ffv:FuelSH8 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "High load, humid climate shrub."@en ;
     skos:prefLabel "SH8"@en ;
     skos:notation "SH8" .
 
 ffv:FuelSH9 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "Very high load, humid climate shrub."@en ;
     skos:prefLabel "SH9"@en ;
     skos:notation "SH9" .
 
 ffv:FuelTU1 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "Low load, dry climate timber-grass-shrub."@en ;
     skos:prefLabel "TU1"@en ;
     skos:notation "TU1" .
 
 ffv:FuelTU2 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "Moderate load, humid climate timber-shrub."@en ;
     skos:prefLabel "TU2"@en ;
     skos:notation "TU2" .
 
 ffv:FuelTU3 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "Moderate load, humid climate timber-grass-shrub."@en ;
     skos:prefLabel "TU3"@en ;
     skos:notation "TU3" .
 
 ffv:FuelTU4 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "Dwarf conifer with understory."@en ;
     skos:prefLabel "TU4"@en ;
     skos:notation "TU4" .
 
 ffv:FuelTU5 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "Very high load, dry climate timber-shrub."@en ;
     skos:prefLabel "TU5"@en ;
     skos:notation "TU5" .
 
 ffv:FuelTL1 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "Low load, compact conifer litter."@en ;
     skos:prefLabel "TL1"@en ;
     skos:notation "TL1" .
 
 ffv:FuelTL2 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "Low load broadleaf litter."@en ;
     skos:prefLabel "TL2"@en ;
     skos:notation "TL2" .
 
 ffv:FuelTL3 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "Moderate load conifer litter."@en ;
     skos:prefLabel "TL3"@en ;
     skos:notation "TL3" .
 
 ffv:FuelTL4 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "Small downed logs."@en ;
     skos:prefLabel "TL4"@en ;
     skos:notation "TL4" .
 
 ffv:FuelTL5 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "High load conifer litter."@en ;
     skos:prefLabel "TL5"@en ;
     skos:notation "TL5" .
 
 ffv:FuelTL6 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "Moderate load broadleaf litter."@en ;
     skos:prefLabel "TL6"@en ;
     skos:notation "TL6" .
 
 ffv:FuelTL7 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "Large downed logs."@en ;
     skos:prefLabel "TL7"@en ;
     skos:notation "TL7" .
 
 ffv:FuelTL8 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "Long-needle litter."@en ;
     skos:prefLabel "TL8"@en ;
     skos:notation "TL8" .
 
 ffv:FuelTL9 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "Very high load broadleaf litter."@en ;
     skos:prefLabel "TL9"@en ;
     skos:notation "TL9" .
 
 ffv:FuelSB1 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "Low load activity fuel."@en ;
     skos:prefLabel "SB1"@en ;
     skos:notation "SB1" .
 
 ffv:FuelSB2 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "Moderate load activity fuel or low load blowdown."@en ;
     skos:prefLabel "SB2"@en ;
     skos:notation "SB2" .
 
 ffv:FuelSB3 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "High load activity fuel or moderate load blowdown."@en ;
     skos:prefLabel "SB3"@en ;
     skos:notation "SB3" .
 
 ffv:FuelSB4 a ffonto:FuelModel ;
     skos:inScheme ffv:FuelModelScheme ;
+    skos:definition "High load blowdown."@en ;
     skos:prefLabel "SB4"@en ;
     skos:notation "SB4" .
 
@@ -448,3 +488,88 @@ ffv:DangerExtreme a ffonto:DangerClass ;
     skos:inScheme ffv:DangerClassScheme ;
     skos:prefLabel "extreme"@en ;
     skos:notation "Extreme" .
+
+ffv:FuelNB1 a ffonto:FuelModel ;
+    skos:definition "Urban or developed."@en ;
+    skos:inScheme ffv:FuelModelScheme ;
+    skos:prefLabel "NB1"@en ;
+    skos:notation "NB1" .
+
+ffv:FuelNB2 a ffonto:FuelModel ;
+    skos:definition "Snow or ice."@en ;
+    skos:inScheme ffv:FuelModelScheme ;
+    skos:prefLabel "NB2"@en ;
+    skos:notation "NB2" .
+
+ffv:FuelNB3 a ffonto:FuelModel ;
+    skos:definition "Agricultural."@en ;
+    skos:inScheme ffv:FuelModelScheme ;
+    skos:prefLabel "NB3"@en ;
+    skos:notation "NB3" .
+
+ffv:FuelNB8 a ffonto:FuelModel ;
+    skos:definition "Open water."@en ;
+    skos:inScheme ffv:FuelModelScheme ;
+    skos:prefLabel "NB8"@en ;
+    skos:notation "NB8" .
+
+ffv:FuelNB9 a ffonto:FuelModel ;
+    skos:definition "Bare ground."@en ;
+    skos:inScheme ffv:FuelModelScheme ;
+    skos:prefLabel "NB9"@en ;
+    skos:notation "NB9" .
+
+ffv:Intersects a ffonto:SpatialRelationType ;
+    skos:definition "The geometries overlap or touch."@en ;
+    skos:inScheme ffv:SpatialRelationScheme ;
+    skos:prefLabel "intersects"@en ;
+    skos:notation "intersects" .
+
+ffv:Crosses a ffonto:SpatialRelationType ;
+    skos:definition "Meets the edge of the perimeter."@en ;
+    skos:inScheme ffv:SpatialRelationScheme ;
+    skos:prefLabel "crosses"@en ;
+    skos:notation "crosses" .
+
+ffv:FromSite a ffonto:MeasurementOrigin ;
+    skos:definition "Measured from a site."@en ;
+    skos:inScheme ffv:MeasurementOriginScheme ;
+    skos:prefLabel "site"@en ;
+    skos:notation "site" .
+
+ffv:SampleMethod a ffonto:Method ;
+    skos:inScheme ffv:MethodScheme ;
+    skos:prefLabel "field sample"@en ;
+    skos:notation "sample" .
+
+ffv:SourceLANDFIRE a ffonto:DataSource ;
+    skos:prefLabel "LANDFIRE"@en ;
+    skos:notation "LANDFIRE" .
+
+ffv:SourceHRRR a ffonto:DataSource ;
+    skos:prefLabel "NOAA HRRR"@en ;
+    skos:notation "HRRR" .
+
+ffv:SourceOpenMeteo a ffonto:DataSource ;
+    skos:prefLabel "Open-Meteo"@en ;
+    skos:notation "OpenMeteo" .
+
+ffv:SourceGridMET a ffonto:DataSource ;
+    skos:prefLabel "gridMET"@en ;
+    skos:notation "GridMET" .
+
+ffv:SourceNFMD a ffonto:DataSource ;
+    skos:prefLabel "National Fuel Moisture Database"@en ;
+    skos:notation "NFMD" .
+
+ffv:SourceCALFIRE a ffonto:DataSource ;
+    skos:prefLabel "CAL FIRE historic perimeters"@en ;
+    skos:notation "CALFIRE" .
+
+ffv:SourcePADUS a ffonto:DataSource ;
+    skos:prefLabel "USGS PAD-US"@en ;
+    skos:notation "PADUS" .
+
+ffv:SourceOSM a ffonto:DataSource ;
+    skos:prefLabel "OpenStreetMap"@en ;
+    skos:notation "OSM" .

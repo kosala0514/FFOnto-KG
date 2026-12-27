@@ -15,7 +15,7 @@
 
 ffonto:FireWeatherIndexComponent a owl:Class ;
     rdfs:label "FireWeatherIndexComponent" ;
-    rdfs:comment "Fire weather index or one of its sub-components. Declared from the module design; no data yet." .
+    rdfs:comment "Fire weather index or one of its sub-components." .
 
 ffonto:FFMC a owl:Class ;
     rdfs:subClassOf ffonto:FireWeatherIndexComponent ;
@@ -60,3 +60,13 @@ ffonto:DangerCell a owl:Class ;
     rdfs:subClassOf ffonto:Area ;
     rdfs:label "DangerCell" ;
     rdfs:comment "Grid cell with a danger rating. Declared from the module design; no data yet." .
+
+ffonto:indexValue a owl:DatatypeProperty ;
+    rdfs:comment "Value of an FWI System code or index." ;
+    rdfs:domain ffonto:FireWeatherIndexComponent ;
+    rdfs:range xsd:decimal .
+
+ffonto:dangerClass a owl:ObjectProperty ;
+    rdfs:comment "Danger class of an FWI value." ;
+    rdfs:domain ffonto:FWI ;
+    rdfs:range ffonto:DangerClass .

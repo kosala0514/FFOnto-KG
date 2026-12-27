@@ -19,14 +19,8 @@ ffsh:WeatherStationShape a sh:NodeShape ;
 
 ffsh:WeatherObservationShape a sh:NodeShape ;
     sh:targetClass ffonto:WeatherObservation ;
-    sh:property [ sh:path ffonto:observedByStation ; sh:class ffonto:WeatherStation ; sh:minCount 1 ; sh:maxCount 1 ] ;
-    sh:property [ sh:path ffonto:observedAt ; sh:datatype xsd:dateTime ; sh:minCount 1 ; sh:maxCount 1 ] ;
-    sh:property [ sh:path ffonto:temperatureC ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minInclusive -50 ; sh:maxInclusive 60 ] ;
-    sh:property [ sh:path ffonto:relativeHumidityPct ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 100 ] ;
-    sh:property [ sh:path ffonto:windSpeedMs ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 100 ] ;
-    sh:property [ sh:path ffonto:windDirectionDeg ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 360 ] ;
-    sh:property [ sh:path ffonto:windGustMs ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 120 ] ;
-    sh:property [ sh:path ffonto:precipitationMm ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minInclusive 0 ; sh:maxInclusive 500 ] ;
+    sh:property [ sh:path ffonto:observedByStation ; sh:class ffonto:WeatherStation ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ffonto:atSite ; sh:class ffonto:Site ; sh:maxCount 1 ] ;
     sh:or (
         [ sh:property [ sh:path ffonto:temperatureC ; sh:minCount 1 ] ]
         [ sh:property [ sh:path ffonto:relativeHumidityPct ; sh:minCount 1 ] ]
@@ -34,3 +28,13 @@ ffsh:WeatherObservationShape a sh:NodeShape ;
         [ sh:property [ sh:path ffonto:windDirectionDeg ; sh:minCount 1 ] ]
         [ sh:property [ sh:path ffonto:windGustMs ; sh:minCount 1 ] ]
         [ sh:property [ sh:path ffonto:precipitationMm ; sh:minCount 1 ] ] ) .
+
+# Exactly one of station or site. Written without sh:xone, which GraphDB ignores.
+ffsh:ObservationPlaceShape a sh:NodeShape ;
+    sh:targetClass ffonto:WeatherObservation ;
+    sh:or (
+        [ sh:property [ sh:path ffonto:observedByStation ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path ffonto:atSite ; sh:minCount 1 ] ] ) ;
+    sh:not [ sh:and (
+        [ sh:property [ sh:path ffonto:observedByStation ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path ffonto:atSite ; sh:minCount 1 ] ] ) ] .

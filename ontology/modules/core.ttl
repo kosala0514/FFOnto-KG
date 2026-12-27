@@ -50,12 +50,12 @@ ffonto:distanceKm a owl:DatatypeProperty ;
     rdfs:range xsd:decimal .
 
 ffonto:spatialRelation a owl:ObjectProperty ;
-    rdfs:comment "inside or within_distance." ;
+    rdfs:comment "inside, within_distance, intersects or crosses." ;
     rdfs:domain ffonto:ProximityLink ;
     rdfs:range ffonto:SpatialRelationType .
 
 ffonto:measuredFrom a owl:ObjectProperty ;
-    rdfs:comment "perimeter or incident_point." ;
+    rdfs:comment "perimeter, incident_point or site." ;
     rdfs:domain ffonto:ProximityLink ;
     rdfs:range ffonto:MeasurementOrigin .
 
@@ -91,3 +91,11 @@ ffonto:linkedFeature a owl:ObjectProperty ;
     rdfs:domain ffonto:ProximityLink ;
     rdfs:range geo:Feature ;
     rdfs:comment "Nearby feature, such as a school or station." .
+
+ffonto:atSite a owl:ObjectProperty ;
+    rdfs:comment "Site a modelled or calculated value applies to." ;
+    rdfs:range ffonto:Site .
+
+ffonto:validDate a owl:DatatypeProperty ;
+    rdfs:comment "Calendar date a daily value applies to." ;
+    rdfs:range xsd:date .

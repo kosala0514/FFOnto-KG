@@ -15,7 +15,7 @@
 
 ffonto:FireIncident a owl:Class ;
     rdfs:label "FireIncident" ;
-    rdfs:comment "A fire recorded by NIFC WFIGS." ;
+    rdfs:comment "A recorded fire." ;
     rdfs:subClassOf geo:Feature .
 
 ffonto:Wildfire a owl:Class ;
@@ -129,3 +129,13 @@ ffonto:outAt a owl:DatatypeProperty ;
     rdfs:domain ffonto:FireIncident ;
     rdfs:range xsd:dateTime ;
     rdfs:comment "FireOutDateTime." .
+
+ffonto:fireYear a owl:DatatypeProperty ;
+    rdfs:comment "Year of the fire, for records without a discovery time." ;
+    rdfs:domain ffonto:FireIncident ;
+    rdfs:range xsd:integer .
+
+ffonto:sameFireAs a owl:ObjectProperty ;
+    rdfs:comment "Record of probably the same fire in another source. Not owl:sameAs: the match is not certain." ;
+    rdfs:domain ffonto:FireIncident ;
+    rdfs:range ffonto:FireIncident .

@@ -13,6 +13,9 @@
 
 ffsh:FireLinkShape a sh:NodeShape ;
     sh:targetClass ffonto:ProximityLink ;
-    sh:property [ sh:path ffonto:referenceFeature ; sh:class ffonto:FireIncident ] ;
+    sh:property [ sh:path ffonto:referenceFeature ;
+        sh:or ( [ sh:class ffonto:FireIncident ] [ sh:class ffonto:Site ] ) ] ;
     sh:property [ sh:path ffonto:linkedFeature ; sh:or ( [ sh:class ffonto:Facility ]
-            [ sh:class ffonto:WeatherStation ] [ sh:class ffonto:ThermalHotspot ] ) ] .
+            [ sh:class ffonto:WeatherStation ] [ sh:class ffonto:ThermalHotspot ]
+            [ sh:class ffonto:Road ] [ sh:class ffonto:Forest ] [ sh:class ffonto:ProtectedArea ]
+            [ sh:class ffonto:FireIncident ] [ sh:class ffonto:FuelSamplingSite ] ) ] .

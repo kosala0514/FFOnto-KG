@@ -20,15 +20,15 @@ ffonto:FuelModel a owl:Class ;
 
 ffonto:LiveFuelMoisture a owl:Class ;
     rdfs:label "LiveFuelMoisture" ;
-    rdfs:comment "Declared from the module design; no data yet." .
+    rdfs:comment "A field sample of live fuel moisture." .
 
 ffonto:DeadFuelMoisture a owl:Class ;
     rdfs:label "DeadFuelMoisture" ;
-    rdfs:comment "Declared from the module design; no data yet." .
+    rdfs:comment "Modelled dead fuel moisture for one day and time-lag class." .
 
 ffonto:Species a owl:Class ;
     rdfs:label "Species" ;
-    rdfs:comment "Declared from the module design; no data yet." .
+    rdfs:comment "Plant species or fuel type as named by the source." .
 
 ffonto:Canopy a owl:Class ;
     rdfs:label "Canopy" ;
@@ -37,3 +37,60 @@ ffonto:Canopy a owl:Class ;
 ffonto:Slope a owl:Class ;
     rdfs:label "Slope" ;
     rdfs:comment "Declared from the module design; no data yet." .
+
+ffonto:FuelCoverage a owl:Class ;
+    rdfs:label "FuelCoverage" ;
+    rdfs:comment "Share of one area covered by one fuel model." .
+
+ffonto:FuelSamplingSite a owl:Class ;
+    rdfs:subClassOf ffonto:Site ;
+    rdfs:label "FuelSamplingSite" ;
+    rdfs:comment "Place where live fuel moisture is sampled." .
+
+ffonto:coverageOfArea a owl:ObjectProperty ;
+    rdfs:comment "Area the share refers to, such as a fire perimeter." ;
+    rdfs:domain ffonto:FuelCoverage ;
+    rdfs:range geo:Feature .
+
+ffonto:hasFuelModel a owl:ObjectProperty ;
+    rdfs:comment "Fuel model covering that share." ;
+    rdfs:domain ffonto:FuelCoverage ;
+    rdfs:range ffonto:FuelModel .
+
+ffonto:coverageAreaHa a owl:DatatypeProperty ;
+    rdfs:comment "Area with this fuel model, hectares." ;
+    rdfs:domain ffonto:FuelCoverage ;
+    rdfs:range xsd:decimal .
+
+ffonto:coverageSharePct a owl:DatatypeProperty ;
+    rdfs:comment "Share of the area, percent." ;
+    rdfs:domain ffonto:FuelCoverage ;
+    rdfs:range xsd:decimal .
+
+ffonto:moisturePct a owl:DatatypeProperty ;
+    rdfs:comment "Fuel moisture, percent of dry weight." ;
+    rdfs:range xsd:decimal .
+
+ffonto:timeLagHours a owl:DatatypeProperty ;
+    rdfs:comment "Dead fuel time-lag class, 100 or 1000 hours." ;
+    rdfs:domain ffonto:DeadFuelMoisture ;
+    rdfs:range xsd:integer .
+
+ffonto:estimatedFor a owl:ObjectProperty ;
+    rdfs:comment "Feature an estimate was averaged over, such as a fire." ;
+    rdfs:range geo:Feature .
+
+ffonto:sampledAtSite a owl:ObjectProperty ;
+    rdfs:comment "Where the sample was taken." ;
+    rdfs:domain ffonto:LiveFuelMoisture ;
+    rdfs:range ffonto:FuelSamplingSite .
+
+ffonto:ofSpecies a owl:ObjectProperty ;
+    rdfs:comment "Species sampled." ;
+    rdfs:domain ffonto:LiveFuelMoisture ;
+    rdfs:range ffonto:Species .
+
+ffonto:sampledAt a owl:DatatypeProperty ;
+    rdfs:comment "Sampling time." ;
+    rdfs:domain ffonto:LiveFuelMoisture ;
+    rdfs:range xsd:dateTime .
