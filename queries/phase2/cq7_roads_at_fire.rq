@@ -1,0 +1,22 @@
+# Which road segments cross the latest mapped perimeter of fire E, lie inside it,
+# or come within r km of it? r can be up to 20.
+PREFIX ffonto: <http://purl.org/ffonto#>
+PREFIX ffv: <http://purl.org/ffonto/vocab#>
+PREFIX fire: <http://purl.org/ffonto/data/fire/>
+PREFIX site: <http://purl.org/ffonto/data/site/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX fn: <http://www.ontotext.com/sparql/functions/>
+
+SELECT ?relation ?roadType ?name ?ref ?distanceKm ?road
+WHERE {
+  VALUES (?fire ?r) { (fire:6AD80DE9-CD41-40D3-8939-A86CCF775981 1.0) }
+  ?link a ffonto:ProximityLink ; ffonto:referenceFeature ?fire ; ffonto:linkedFeature ?road ;
+        ffonto:distanceKm ?distanceKm ; ffonto:spatialRelation/skos:prefLabel ?relation .
+  ?road a ffonto:Road ; ffonto:roadType ?roadType .
+  FILTER(?distanceKm <= ?r)
+  OPTIONAL { ?road rdfs:label ?name }
+  OPTIONAL { ?road ffonto:roadRef ?ref }
+}
+ORDER BY ?distanceKm ?relation ?roadType ?road

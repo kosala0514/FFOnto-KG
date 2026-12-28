@@ -1,0 +1,37 @@
+Repository: ffonto-kg-phase-2
+35 of 35 checks passed
+PASS  cq1  shares per fuel model
+PASS  cq1  shares add to 100
+PASS  cq2  wind at T, both sources
+PASS  cq3  one row per time-lag class
+PASS  cq3  latest day
+PASS  cq5  r=20 km, 2016-2025
+PASS  cq5  r=50 km, 1950-2025
+PASS  cq5  r=5 km, 2016-2025
+PASS  cq7  segments within 0 km
+PASS  cq7  crossing within 0 km
+PASS  cq7  segments within 1 km
+PASS  cq7  crossing within 1 km
+PASS  cq7  segments within 20 km
+PASS  cq7  crossing within 20 km
+PASS  cq8  3 nearest sites before 2026-08-01
+PASS  cq8  3 nearest sites before 2026-07-10
+PASS  cq9  areas within 0 km
+PASS  cq9  areas within 5 km
+PASS  cq9  areas within 20 km
+PASS  cq1  no repeated rows
+PASS  cq2  no repeated rows
+PASS  cq3  no repeated rows
+PASS  cq4  no repeated rows
+PASS  cq5  no repeated rows
+PASS  cq6  no repeated rows
+PASS  cq7  no repeated rows
+PASS  cq8  no repeated rows
+PASS  cq9  no repeated rows
+PASS  cq4  no FWI data in the graph yet
+PASS  cq6  no FWI data in the graph yet
+PASS  cq6  made-up rising series
+PASS  cq4  six values on D
+PASS  cq6  made-up falling series
+PASS  cq6  made-up stable series
+PASS  cq4  test data removed

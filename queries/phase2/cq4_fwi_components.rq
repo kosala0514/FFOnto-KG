@@ -1,0 +1,20 @@
+# Calculated FWI System values and danger class at site S on date D.
+# Returns no rows until FWI is calculated and loaded.
+PREFIX ffonto: <http://purl.org/ffonto#>
+PREFIX ffv: <http://purl.org/ffonto/vocab#>
+PREFIX fire: <http://purl.org/ffonto/data/fire/>
+PREFIX site: <http://purl.org/ffonto/data/site/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX fn: <http://www.ontotext.com/sparql/functions/>
+
+SELECT ?component ?value ?dangerClass
+WHERE {
+  VALUES (?site ?D) { (site:S "2026-07-16"^^xsd:date) }
+  VALUES ?type { ffonto:FFMC ffonto:DMC ffonto:DC ffonto:ISI ffonto:BUI ffonto:FWI }
+  ?x a ?type ; ffonto:atSite ?site ; ffonto:validDate ?D ; ffonto:indexValue ?value .
+  OPTIONAL { ?x ffonto:dangerClass/skos:prefLabel ?dangerClass }
+  BIND(STRAFTER(STR(?type), "#") AS ?component)
+}
+ORDER BY ?component

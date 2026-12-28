@@ -1,0 +1,33 @@
+# Live fuel moisture at the 3 sampling sites nearest site S that have a sample before D,
+# on each site's latest sampling date before D. Change LIMIT for more or fewer sites.
+PREFIX ffonto: <http://purl.org/ffonto#>
+PREFIX ffv: <http://purl.org/ffonto/vocab#>
+PREFIX fire: <http://purl.org/ffonto/data/fire/>
+PREFIX site: <http://purl.org/ffonto/data/site/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX fn: <http://www.ontotext.com/sparql/functions/>
+
+SELECT ?siteName ?distanceKm ?sampledOn ?species ?moisturePct
+WHERE {
+  {
+    SELECT ?place ?siteName ?distanceKm (MAX(?day) AS ?sampledOn)
+    WHERE {
+      VALUES (?site ?D) { (site:S "2026-08-01"^^xsd:date) }
+      ?link a ffonto:ProximityLink ; ffonto:referenceFeature ?site ; ffonto:linkedFeature ?place ;
+            ffonto:distanceKm ?distanceKm .
+      ?place a ffonto:FuelSamplingSite ; rdfs:label ?siteName .
+      ?s0 a ffonto:LiveFuelMoisture ; ffonto:sampledAtSite ?place ; ffonto:sampledAt ?t0 .
+      BIND(SUBSTR(STR(?t0), 1, 10) AS ?day)
+      FILTER(?day < STR(?D))
+    }
+    GROUP BY ?place ?siteName ?distanceKm
+    ORDER BY ?distanceKm
+    LIMIT 3
+  }
+  ?s a ffonto:LiveFuelMoisture ; ffonto:sampledAtSite ?place ; ffonto:sampledAt ?t ;
+     ffonto:ofSpecies/rdfs:label ?species ; ffonto:moisturePct ?moisturePct .
+  FILTER(SUBSTR(STR(?t), 1, 10) = ?sampledOn)
+}
+ORDER BY ?distanceKm ?species

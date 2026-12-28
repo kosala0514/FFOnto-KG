@@ -207,7 +207,14 @@ To try other inputs, edit the `VALUES` lines in a query. Sample output is in [qu
 
 ### Phase 2
 
-The nine questions, their data and their limits are listed in [docs/phase_2_questions.md](docs/phase_2_questions.md). Their SPARQL queries are not written yet. Questions 4 and 6 also need the Fire Weather Index (FWI), which is not calculated yet: only its daily inputs are prepared.
+The nine queries are in [queries/phase2/](queries/phase2/). Run and test them with:
+
+```bash
+python3 queries/phase2/run_queries.py
+python3 queries/phase2/test_queries.py
+```
+
+Results are saved in `queries/phase2/results/`. Questions 4 and 6 return nothing yet: they need the Fire Weather Index (FWI), which is not calculated. Only its daily inputs are prepared. See [queries/phase2/README.md](queries/phase2/README.md).
 
 ## Ontology
 

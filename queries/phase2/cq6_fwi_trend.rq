@@ -1,0 +1,40 @@
+# Over the 7 days ending on the latest FWI date up to D, is FWI at site S rising, stable or falling?
+# Compares the mean of the last 3 days with the mean of the first 3. A change within ?band is stable.
+# Returns no rows until FWI is calculated and loaded.
+PREFIX ffonto: <http://purl.org/ffonto#>
+PREFIX ffv: <http://purl.org/ffonto/vocab#>
+PREFIX fire: <http://purl.org/ffonto/data/fire/>
+PREFIX site: <http://purl.org/ffonto/data/site/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX fn: <http://www.ontotext.com/sparql/functions/>
+
+SELECT ?endDate ?days ?earlierMean ?recentMean
+       (IF(?recentMean - ?earlierMean > ?band, "rising",
+           IF(?earlierMean - ?recentMean > ?band, "falling", "stable")) AS ?trend)
+WHERE {
+  {
+    SELECT ?endDate ?band (COUNT(?v) AS ?days)
+           (AVG(?early) AS ?earlierMean) (AVG(?late) AS ?recentMean)
+    WHERE {
+      {
+        SELECT ?site ?band (MAX(?d0) AS ?endDate)
+        WHERE {
+          VALUES (?site ?D ?band) { (site:S "2026-07-31"^^xsd:date 2.0) }
+          ?x0 a ffonto:FWI ; ffonto:atSite ?site ; ffonto:validDate ?d0 .
+          FILTER(?d0 <= ?D)
+        }
+        GROUP BY ?site ?band
+      }
+      ?x a ffonto:FWI ; ffonto:atSite ?site ; ffonto:validDate ?d ; ffonto:indexValue ?v .
+      FILTER(?d <= ?endDate)
+      BIND(fn:secondsBetween(xsd:dateTime(CONCAT(STR(?d), "T00:00:00Z")),
+                             xsd:dateTime(CONCAT(STR(?endDate), "T00:00:00Z"))) / 86400 AS ?age)
+      FILTER(?age < 7)
+      BIND(IF(?age > 3, ?v, ?none) AS ?early)
+      BIND(IF(?age < 3, ?v, ?none) AS ?late)
+    }
+    GROUP BY ?endDate ?band
+  }
+}

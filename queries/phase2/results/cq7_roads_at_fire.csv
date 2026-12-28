@@ -1,0 +1,74 @@
+relation,roadType,name,ref,distanceKm,road
+crosses,track,,,0.0,http://purl.org/ffonto/data/road/way_10488946
+crosses,track,,,0.0,http://purl.org/ffonto/data/road/way_10490377
+crosses,track,,,0.0,http://purl.org/ffonto/data/road/way_10491124
+crosses,track,,,0.0,http://purl.org/ffonto/data/road/way_10580250
+crosses,track,,,0.0,http://purl.org/ffonto/data/road/way_10582751
+crosses,track,,,0.0,http://purl.org/ffonto/data/road/way_10582895
+crosses,track,,,0.0,http://purl.org/ffonto/data/road/way_10583095
+crosses,track,,,0.0,http://purl.org/ffonto/data/road/way_10583512
+crosses,track,,,0.0,http://purl.org/ffonto/data/road/way_10584373
+crosses,track,,,0.0,http://purl.org/ffonto/data/road/way_10585152
+crosses,track,,,0.0,http://purl.org/ffonto/data/road/way_10585660
+crosses,track,,,0.0,http://purl.org/ffonto/data/road/way_7885064
+crosses,track,,,0.0,http://purl.org/ffonto/data/road/way_7899695
+crosses,track,,,0.0,http://purl.org/ffonto/data/road/way_7900707
+crosses,track,,,0.0,http://purl.org/ffonto/data/road/way_7912510
+crosses,track,,,0.0,http://purl.org/ffonto/data/road/way_7912942
+crosses,track,,,0.0,http://purl.org/ffonto/data/road/way_7914611
+crosses,track,,,0.0,http://purl.org/ffonto/data/road/way_883459894
+crosses,track,,,0.0,http://purl.org/ffonto/data/road/way_883459896
+crosses,track,,,0.0,http://purl.org/ffonto/data/road/way_883459897
+crosses,track,,,0.0,http://purl.org/ffonto/data/road/way_883459898
+crosses,track,,,0.0,http://purl.org/ffonto/data/road/way_883459903
+crosses,track,,,0.0,http://purl.org/ffonto/data/road/way_883459905
+crosses,track,,,0.0,http://purl.org/ffonto/data/road/way_883459906
+crosses,track,,,0.0,http://purl.org/ffonto/data/road/way_883459908
+crosses,track,,,0.0,http://purl.org/ffonto/data/road/way_883459911
+crosses,track,,,0.0,http://purl.org/ffonto/data/road/way_884503278
+inside,track,,,0.0,http://purl.org/ffonto/data/road/way_10490391
+inside,track,,,0.0,http://purl.org/ffonto/data/road/way_10582984
+inside,track,,,0.0,http://purl.org/ffonto/data/road/way_10583773
+inside,track,,,0.0,http://purl.org/ffonto/data/road/way_10584117
+inside,track,,,0.0,http://purl.org/ffonto/data/road/way_10584374
+inside,track,,,0.0,http://purl.org/ffonto/data/road/way_10585437
+inside,track,,,0.0,http://purl.org/ffonto/data/road/way_10585599
+inside,track,,,0.0,http://purl.org/ffonto/data/road/way_7896820
+inside,track,,,0.0,http://purl.org/ffonto/data/road/way_7896893
+inside,track,,,0.0,http://purl.org/ffonto/data/road/way_883459892
+inside,track,,,0.0,http://purl.org/ffonto/data/road/way_883459893
+inside,track,,,0.0,http://purl.org/ffonto/data/road/way_883459895
+inside,track,,,0.0,http://purl.org/ffonto/data/road/way_883459907
+inside,track,,,0.0,http://purl.org/ffonto/data/road/way_884503273
+inside,track,,,0.0,http://purl.org/ffonto/data/road/way_884503274
+inside,track,,,0.0,http://purl.org/ffonto/data/road/way_884503275
+inside,track,,,0.0,http://purl.org/ffonto/data/road/way_884519966
+within distance,track,,,0.001,http://purl.org/ffonto/data/road/way_7899740
+within distance,primary,,CA 49,0.005,http://purl.org/ffonto/data/road/way_10586237
+within distance,primary,Vinton Loyalton Road,CA 49,0.007,http://purl.org/ffonto/data/road/way_10497129
+within distance,track,,,0.08,http://purl.org/ffonto/data/road/way_10584737
+within distance,track,,,0.085,http://purl.org/ffonto/data/road/way_883459902
+within distance,track,,,0.087,http://purl.org/ffonto/data/road/way_10584182
+within distance,track,,,0.099,http://purl.org/ffonto/data/road/way_883603054
+within distance,track,,,0.117,http://purl.org/ffonto/data/road/way_883459899
+within distance,track,,,0.122,http://purl.org/ffonto/data/road/way_7913597
+within distance,track,,,0.146,http://purl.org/ffonto/data/road/way_10490389
+within distance,track,,,0.153,http://purl.org/ffonto/data/road/way_7885121
+within distance,track,,,0.169,http://purl.org/ffonto/data/road/way_10584126
+within distance,track,,,0.266,http://purl.org/ffonto/data/road/way_883459904
+within distance,track,,,0.458,http://purl.org/ffonto/data/road/way_10584342
+within distance,track,,,0.482,http://purl.org/ffonto/data/road/way_883459900
+within distance,service,,,0.551,http://purl.org/ffonto/data/road/way_10584988
+within distance,residential,Dotta Lane,,0.557,http://purl.org/ffonto/data/road/way_10493986
+within distance,track,,,0.563,http://purl.org/ffonto/data/road/way_883459901
+within distance,track,,,0.568,http://purl.org/ffonto/data/road/way_884503283
+within distance,track,,,0.632,http://purl.org/ffonto/data/road/way_7900735
+within distance,track,,,0.693,http://purl.org/ffonto/data/road/way_10585664
+within distance,track,,,0.832,http://purl.org/ffonto/data/road/way_10584309
+within distance,track,Staverville Road,,0.84,http://purl.org/ffonto/data/road/way_10588147
+within distance,track,,,0.855,http://purl.org/ffonto/data/road/way_10491115
+within distance,track,,,0.858,http://purl.org/ffonto/data/road/way_10584311
+within distance,track,,,0.959,http://purl.org/ffonto/data/road/way_7907257
+within distance,track,,,0.964,http://purl.org/ffonto/data/road/way_10477635
+within distance,unclassified,,,0.991,http://purl.org/ffonto/data/road/way_7912911
+within distance,track,,,0.997,http://purl.org/ffonto/data/road/way_377283355

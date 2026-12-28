@@ -1,0 +1,23 @@
+# Modelled wind speed, direction and gust at site S at time T (within 30 minutes).
+# One row per source. HRRR is the preferred source.
+PREFIX ffonto: <http://purl.org/ffonto#>
+PREFIX ffv: <http://purl.org/ffonto/vocab#>
+PREFIX fire: <http://purl.org/ffonto/data/fire/>
+PREFIX site: <http://purl.org/ffonto/data/site/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX fn: <http://www.ontotext.com/sparql/functions/>
+
+SELECT ?source ?observedAt ?speedMs ?directionDeg ?gustMs
+WHERE {
+  VALUES (?site ?T) { (site:S "2026-07-16T00:00:00Z"^^xsd:dateTime) }
+  ?o a ffonto:WeatherObservation ; ffonto:atSite ?site ; ffonto:observedAt ?observedAt ;
+     ffonto:fromSource/skos:prefLabel ?source .
+  BIND(fn:secondsBetween(?T, ?observedAt) AS ?offset)
+  FILTER(?offset > -1800 && ?offset <= 1800)
+  OPTIONAL { ?o ffonto:windSpeedMs ?speedMs }
+  OPTIONAL { ?o ffonto:windDirectionDeg ?directionDeg }
+  OPTIONAL { ?o ffonto:windGustMs ?gustMs }
+}
+ORDER BY ?source

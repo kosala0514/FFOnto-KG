@@ -1,0 +1,17 @@
+name,kind,designation,source,relation,overlapHa,distanceKm
+Eagle Lake Field Office,protected area,PUB,USGS PAD-US,intersects,1121.75,0.0
+Tahoe National Forest,forest,NF,USGS PAD-US,intersects,922.56,0.0
+Toiyabe National Forest,forest,NF,USGS PAD-US,intersects,664.33,0.0
+Hallelujah Junction Wildlife Area,protected area,SCA,USGS PAD-US,intersects,380.28,0.0
+Sierra Front Field Office,protected area,PUB,USGS PAD-US,intersects,331.83,0.0
+California State Lands Commission,protected area,SRMA,USGS PAD-US,within distance,0.0,0.106
+Loyalton Park,protected area,LP,USGS PAD-US,within distance,0.0,3.452
+Loyalton Learning Landscape,protected area,RANE,USGS PAD-US,within distance,0.0,3.489
+Potter Ranch,protected area,UNKE,USGS PAD-US,within distance,0.0,3.552
+Feather River Land Trust Conservation Easement,protected area,UNKE,USGS PAD-US,within distance,0.0,3.576
+Hill Ranch,protected area,UNKE,USGS PAD-US,within distance,0.0,4.257
+Smithneck Creek Wildlife Area,protected area,SCA,USGS PAD-US,within distance,0.0,4.332
+,forest,,OpenStreetMap,within distance,0.0,4.357
+,forest,,OpenStreetMap,within distance,0.0,4.423
+,forest,,OpenStreetMap,within distance,0.0,4.474
+,forest,,OpenStreetMap,within distance,0.0,4.592

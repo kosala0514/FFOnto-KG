@@ -1,0 +1,71 @@
+Repository: ffonto-kg-phase-2
+Run: 2026-12-27 18:15 UTC
+
+== cq1_fuel_models: 18 rows in 0.0 s
+Which fuel models occur inside fire E, and what share does each cover?
+code | model | burnable | areaHa | sharePct
+GS1 | Low load, dry climate grass-shrub. | true | 3815.46 | 67.69
+GS2 | Moderate load, dry climate grass-shrub. | true | 592.38 | 10.51
+GR2 | Low load, dry climate grass. | true | 557.19 | 9.89
+TU2 | Moderate load, humid climate timber-shrub. | true | 286.92 | 5.09
+SH4 | Low load, humid climate timber-shrub. | true | 174.33 | 3.09
+SH1 | Low load, dry climate shrub. | true | 71.82 | 1.27
+GR1 | Short, sparse, dry climate grass. | true | 56.7 | 1.01
+
+== cq2_wind_at_site: 2 rows in 0.0 s
+Modelled wind speed, direction and gust at site S at time T (within 30 minutes).
+source | observedAt | speedMs | directionDeg | gustMs
+NOAA HRRR | 2026-07-16T00:00:00Z | 7.52 | 255.8 | 8.32
+Open-Meteo | 2026-07-16T00:00:00Z | 6.53 | 259.0 | 12.8
+
+== cq3_dead_fuel_moisture: 2 rows in 0.0 s
+100-hour and 1000-hour dead fuel moisture at fire E on the latest available day.
+date | timeLagHours | moisturePct
+2026-07-31 | 100 | 4.89
+2026-07-31 | 1000 | 7.02
+
+== cq4_fwi_components: 0 rows in 0.0 s
+Calculated FWI System values and danger class at site S on date D.
+component | value | dangerClass
+
+== cq5_fire_history: 2 rows in 0.0 s
+How many fires, and how much burned area, within r km of site S from year Y1 to Y2?
+source | fires | burnedHa | firesWithoutSize
+CAL FIRE historic perimeters | 16 | 71739.6533 | 0
+NIFC WFIGS | 136 | 72453.8954 | 5
+
+== cq6_fwi_trend: 0 rows in 0.0 s
+Over the 7 days ending on the latest FWI date up to D, is FWI at site S rising, stable or falling?
+endDate | days | earlierMean | recentMean | trend
+
+== cq7_roads_at_fire: 73 rows in 0.0 s
+Which road segments cross the latest mapped perimeter of fire E, lie inside it,
+relation | roadType | name | ref | distanceKm | road
+crosses | track |  |  | 0.0 | http://purl.org/ffonto/data/road/way_10488946
+crosses | track |  |  | 0.0 | http://purl.org/ffonto/data/road/way_10490377
+crosses | track |  |  | 0.0 | http://purl.org/ffonto/data/road/way_10491124
+crosses | track |  |  | 0.0 | http://purl.org/ffonto/data/road/way_10580250
+crosses | track |  |  | 0.0 | http://purl.org/ffonto/data/road/way_10582751
+crosses | track |  |  | 0.0 | http://purl.org/ffonto/data/road/way_10582895
+crosses | track |  |  | 0.0 | http://purl.org/ffonto/data/road/way_10583095
+
+== cq8_live_fuel_moisture: 6 rows in 0.0 s
+Live fuel moisture at the 3 sampling sites nearest site S that have a sample before D,
+siteName | distanceKm | sampledOn | species | moisturePct
+Blatchley | 28.69 | 2026-07-07 | Manzanita, Greenleaf | 154.893
+Blatchley | 28.69 | 2026-07-07 | Pine, Ponderosa | 144.908
+Denten Creek | 40.67 | 2026-07-20 | Bitterbrush, Desert | 110.0
+Denten Creek | 40.67 | 2026-07-20 | Pine, Ponderosa | 119.23
+TahoeDonner | 45.2 | 2026-07-22 | Ceanothus, Snowbrush | 176.97
+TahoeDonner | 45.2 | 2026-07-22 | Manzanita, Greenleaf | 239.71
+
+== cq9_forests_protected: 16 rows in 0.0 s
+Which forests and protected areas intersect fire E or lie within r km? r can be up to 20.
+name | kind | designation | source | relation | overlapHa | distanceKm
+Eagle Lake Field Office | protected area | PUB | USGS PAD-US | intersects | 1121.75 | 0.0
+Tahoe National Forest | forest | NF | USGS PAD-US | intersects | 922.56 | 0.0
+Toiyabe National Forest | forest | NF | USGS PAD-US | intersects | 664.33 | 0.0
+Hallelujah Junction Wildlife Area | protected area | SCA | USGS PAD-US | intersects | 380.28 | 0.0
+Sierra Front Field Office | protected area | PUB | USGS PAD-US | intersects | 331.83 | 0.0
+California State Lands Commission | protected area | SRMA | USGS PAD-US | within distance | 0.0 | 0.106
+Loyalton Park | protected area | LP | USGS PAD-US | within distance | 0.0 | 3.452

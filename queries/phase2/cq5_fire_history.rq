@@ -1,0 +1,23 @@
+# How many fires, and how much burned area, within r km of site S from year Y1 to Y2?
+# One row per source. The sources overlap: do not add them. Wildfires only.
+# Downloaded limits: CAL FIRE r <= 50, WFIGS r <= 20 and 2016-2025.
+PREFIX ffonto: <http://purl.org/ffonto#>
+PREFIX ffv: <http://purl.org/ffonto/vocab#>
+PREFIX fire: <http://purl.org/ffonto/data/fire/>
+PREFIX site: <http://purl.org/ffonto/data/site/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX fn: <http://www.ontotext.com/sparql/functions/>
+
+SELECT ?source (COUNT(?f) AS ?fires) (SUM(?ha) AS ?burnedHa) (COUNT(?f) - COUNT(?ha) AS ?firesWithoutSize)
+WHERE {
+  VALUES (?site ?r ?Y1 ?Y2) { (site:S 20.0 2016 2025) }
+  ?link a ffonto:ProximityLink ; ffonto:referenceFeature ?site ; ffonto:linkedFeature ?f ;
+        ffonto:distanceKm ?km .
+  ?f a ffonto:Wildfire ; ffonto:fireYear ?year ; ffonto:fromSource/skos:prefLabel ?source .
+  FILTER(?km <= ?r && ?year >= ?Y1 && ?year <= ?Y2)
+  OPTIONAL { ?f ffonto:sizeHa ?ha }
+}
+GROUP BY ?source
+ORDER BY ?source

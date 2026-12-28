@@ -1,0 +1,19 @@
+code,model,burnable,areaHa,sharePct
+GS1,"Low load, dry climate grass-shrub.",true,3815.46,67.69
+GS2,"Moderate load, dry climate grass-shrub.",true,592.38,10.51
+GR2,"Low load, dry climate grass.",true,557.19,9.89
+TU2,"Moderate load, humid climate timber-shrub.",true,286.92,5.09
+SH4,"Low load, humid climate timber-shrub.",true,174.33,3.09
+SH1,"Low load, dry climate shrub.",true,71.82,1.27
+GR1,"Short, sparse, dry climate grass.",true,56.7,1.01
+TU5,"Very high load, dry climate timber-shrub.",true,37.89,0.67
+SH2,"Moderate load, dry climate shrub.",true,30.15,0.53
+NB1,Urban or developed.,false,2.97,0.05
+TL3,Moderate load conifer litter.,true,2.88,0.05
+TL2,Low load broadleaf litter.,true,2.7,0.05
+TU1,"Low load, dry climate timber-grass-shrub.",true,2.25,0.04
+TL6,Moderate load broadleaf litter.,true,0.99,0.02
+TL4,Small downed logs.,true,0.72,0.01
+NB8,Open water.,false,0.63,0.01
+NB3,Agricultural.,false,0.54,0.01
+TL5,High load conifer litter.,true,0.09,0.0

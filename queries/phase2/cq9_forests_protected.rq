@@ -1,0 +1,25 @@
+# Which forests and protected areas intersect fire E or lie within r km? r can be up to 20.
+# OpenStreetMap copies of a PAD-US unit are left out. Overlaps of different layers cover each other: do not add.
+PREFIX ffonto: <http://purl.org/ffonto#>
+PREFIX ffv: <http://purl.org/ffonto/vocab#>
+PREFIX fire: <http://purl.org/ffonto/data/fire/>
+PREFIX site: <http://purl.org/ffonto/data/site/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX fn: <http://www.ontotext.com/sparql/functions/>
+
+SELECT ?name ?kind ?designation ?source ?relation ?overlapHa ?distanceKm
+WHERE {
+  VALUES (?fire ?r) { (fire:6AD80DE9-CD41-40D3-8939-A86CCF775981 5.0) }
+  ?link a ffonto:ProximityLink ; ffonto:referenceFeature ?fire ; ffonto:linkedFeature ?a ;
+        ffonto:distanceKm ?distanceKm ; ffonto:spatialRelation/skos:prefLabel ?relation .
+  ?a a ffonto:LandArea ; ffonto:fromSource/skos:prefLabel ?source .
+  FILTER(?distanceKm <= ?r)
+  FILTER NOT EXISTS { ?a ffonto:sameAreaAs ?official }
+  OPTIONAL { ?a rdfs:label ?name }
+  OPTIONAL { ?a ffonto:designationType ?designation }
+  OPTIONAL { ?link ffonto:overlapHa ?overlapHa }
+  BIND(IF(EXISTS { ?a a ffonto:Forest }, "forest", "protected area") AS ?kind)
+}
+ORDER BY ?distanceKm DESC(?overlapHa) ?name

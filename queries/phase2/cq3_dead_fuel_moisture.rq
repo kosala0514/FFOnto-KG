@@ -1,0 +1,23 @@
+# 100-hour and 1000-hour dead fuel moisture at fire E on the latest available day.
+PREFIX ffonto: <http://purl.org/ffonto#>
+PREFIX ffv: <http://purl.org/ffonto/vocab#>
+PREFIX fire: <http://purl.org/ffonto/data/fire/>
+PREFIX site: <http://purl.org/ffonto/data/site/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX fn: <http://www.ontotext.com/sparql/functions/>
+
+SELECT ?date ?timeLagHours ?moisturePct
+WHERE {
+  # The fire is set inside the subquery only, so it returns a single row.
+  { SELECT ?fire (MAX(?d) AS ?date)
+    WHERE {
+      VALUES ?fire { fire:6AD80DE9-CD41-40D3-8939-A86CCF775981 }
+      ?x a ffonto:DeadFuelMoisture ; ffonto:estimatedFor ?fire ; ffonto:validDate ?d .
+    }
+    GROUP BY ?fire }
+  ?m a ffonto:DeadFuelMoisture ; ffonto:estimatedFor ?fire ; ffonto:validDate ?date ;
+     ffonto:timeLagHours ?timeLagHours ; ffonto:moisturePct ?moisturePct .
+}
+ORDER BY ?timeLagHours

@@ -1,0 +1,21 @@
+# Which fuel models occur inside fire E, and what share does each cover?
+# For another area A, bind ?area to its IRI, e.g. <http://purl.org/ffonto/data/area/NAME>.
+PREFIX ffonto: <http://purl.org/ffonto#>
+PREFIX ffv: <http://purl.org/ffonto/vocab#>
+PREFIX fire: <http://purl.org/ffonto/data/fire/>
+PREFIX site: <http://purl.org/ffonto/data/site/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX fn: <http://www.ontotext.com/sparql/functions/>
+
+SELECT ?code ?model ?burnable ?areaHa ?sharePct
+WHERE {
+  VALUES ?fire { fire:6AD80DE9-CD41-40D3-8939-A86CCF775981 }
+  ?fire ffonto:hasPerimeter ?area .
+  ?c a ffonto:FuelCoverage ; ffonto:coverageOfArea ?area ; ffonto:hasFuelModel ?m ;
+     ffonto:coverageAreaHa ?areaHa ; ffonto:coverageSharePct ?sharePct .
+  ?m skos:notation ?code ; skos:definition ?model .
+  BIND(!STRSTARTS(?code, "NB") AS ?burnable)
+}
+ORDER BY DESC(?sharePct)
