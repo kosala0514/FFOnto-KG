@@ -9,8 +9,6 @@ The build has two phases:
 - **Phase 1** covers fires, thermal hotspots, station weather and facilities across California.
 - **Phase 2** adds fuel models, fuel moisture, modelled wind, fire history, roads and protected land around one fire (the Elephant fire, *E*) and one site (*S*, 39.72982, -120.12423). It needs the Phase 1 output.
 
-![Wildfire knowledge graph pipeline](docs/phase_1_dark.png)
-
 ## Data sources
 
 | Source | Content | Script |
@@ -58,6 +56,8 @@ pip install -r mapping/requirements-postgis.txt  # optional
 ```
 
 ## Build Phase 1
+
+![Phase 1 pipeline](docs/phase_1_dark.png)
 
 Run all commands from the project folder. Downloaded and generated data is not stored in the repository, so you have to build it.
 
@@ -133,6 +133,8 @@ python3 mapping/load_postgis.py
 This fills five tables in the `ffonto` schema, keyed by the same IRIs as the graph. `PGHOST`, `PGPORT` and `PGUSER` override the connection defaults. Reruns empty and refill the tables.
 
 ## Build Phase 2
+
+![Phase 2 pipeline](docs/phase_2.png)
 
 Build Phase 1 first.
 
